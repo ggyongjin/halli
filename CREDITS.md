@@ -1,0 +1,6 @@
+딸기: "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f353.svg"  
+바나나: "https://github.com/googlefonts/noto-emoji/blob/v2.042/svg/emoji_u1f34c.svg"  
+포도: "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f347.svg"  
+수박: "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f349.svg"  
+시작화면 종: "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f514.svg"  
+탁상 종: "https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f6ce.svg"
