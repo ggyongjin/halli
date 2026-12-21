@@ -1,4 +1,3 @@
-"""화면에 이미지와 글자를 놓는다. 왼쪽 위 좌표는 (0, 0)이다."""
 from pathlib import Path
 import pygame as pg
 from rules import FRUITS
@@ -18,7 +17,6 @@ backs = []
 faces = {}
 background = pg.Surface(SIZE)
 
-# 카드 한 장의 크기, 두 사람의 손패 위치와 공개 카드 위치
 CARD = (222, 300)
 HAND_X = [130, 1070]
 PILE_X = [382, 818]
@@ -42,7 +40,6 @@ def label(text, size, x, y, color=WHITE):
     put(image, x, y)
 
 
-# 카드 가운데를 (0, 0)으로 보고 과일 위치를 정한다.
 SPOTS = {
     1: [(0, 0)],
     2: [(-42, -61), (42, 61)],
@@ -53,7 +50,6 @@ SPOTS = {
 
 
 def make_face(fruit, number):
-    # 빈 카드에 과일 그림을 붙여서 앞면 한 장을 만든다.
     card = pg.Surface(CARD, pg.SRCALPHA)
     pg.draw.rect(card, WHITE, card.get_rect(), border_radius=10)
     size = [0, 162, 110, 86, 91, 83][number]
@@ -65,7 +61,6 @@ def make_face(fruit, number):
 
 def setup():
     wood = pg.image.load(str(ASSETS / "table.jpg")).convert()
-    # 배경만 부드럽게 만들어 과일 그림이 잘 보이게 한다.
     wood = pg.transform.smoothscale(wood, (360, 210))
     background.fill("#442D22")
     wood.set_alpha(140)
@@ -109,7 +104,6 @@ def home():
 
 
 def stack(image, x, count):
-    # 같은 그림을 몇 픽셀씩 올려 그리면 카드가 쌓여 보인다.
     if count == 0:
         return
     height = min(count - 1, 6)
@@ -121,13 +115,11 @@ def stack(image, x, count):
 
 
 def flip_card(player, pile, age, count):
-    # 진행률은 0에서 시작해 1까지 커진다.
     t = age / FLIP_TIME
     x = HAND_X[player] + (PILE_X[player] - HAND_X[player]) * t
     start = 395 - min(count, 6)*4
     end = 395 - min(len(pile)-1, 6)*4
     y = start + (end-start)*t - 48 * (1 - abs(2*t - 1))
-    # 가운데에서 폭을 좁히고 뒷면을 앞면으로 바꾼다.
     image = backs[player] if t < 0.5 else faces[pile[-1]]
     width = max(3, int(222 * abs(2*t - 1)))
     put(pg.transform.smoothscale(image, (width, 300)), x, y)
@@ -156,7 +148,6 @@ def table(game, now, message, accent, last_flip, last_ring, replay):
     if now - last_ring < 160:
         bell = pg.transform.smoothscale(bell, (168, 126))
     put(bell, 600, 460 - bell.get_height() // 2)
-    # 공개된 카드가 정답을 맞힌 사람의 손패 쪽으로 이동한다.
     if collecting:
         t = (now - last_ring - 650) / 400
         for p in range(2):

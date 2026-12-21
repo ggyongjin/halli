@@ -1,4 +1,3 @@
-"""과일 톡! 게임 규칙. 1P는 0번, 2P는 1번이다."""
 import random
 
 FRUITS = ["딸기", "바나나", "포도", "수박"]
@@ -20,7 +19,6 @@ def new_game(first=0):
 
 
 def totals(game):
-    # 공개 더미가 비어 있으면 맨 위 카드도 없다.
     counts = {}
     for pile in game["piles"]:
         if pile:
@@ -37,7 +35,6 @@ def answer(game):
 
 
 def check_end(game):
-    # 다음 차례에 낼 카드가 없어도 정답이면 마지막 종 기회를 준다.
     turn = game["turn"]
     hands = game["hands"]
     if hands[turn] or answer(game):
@@ -45,13 +42,11 @@ def check_end(game):
     if hands[1 - turn]:
         game["winner"] = 1 - turn
         return "낼 카드가 없어요"
-    # 양쪽 모두 동시에 소진된 경우
     game.update(new_game(1 - turn))
     return "둘 다 소진! 10장씩 다시 나눠요"
 
 
 def play(game, player, action):
-    """가능한 행동만 처리하고 (효과음 이름, 안내 문구)를 돌려준다."""
     hands = game["hands"]
     piles = game["piles"]
     other = 1 - player

@@ -58,7 +58,6 @@ def handle(state, key, now):
                 return ""
             if action == "flip" and now - state["last_flip"] < 650:
                 return ""
-            # 정답을 맞힌 뒤에도 잠시 방금 나온 그림을 보여 준다.
             old_piles = state["game"]["piles"]
             event, message = rules.play(state["game"], player, action)
             if event and action == "flip":
@@ -103,7 +102,6 @@ def draw(state, now):
 
 
 def main():
-    # 전체 초기화를 해야 get_ticks()가 0에서 멈추지 않는다.
     pg.mixer.pre_init(44100, -16, 2, 512)
     pg.init()
     width, height = pg.display.get_desktop_sizes()[0]

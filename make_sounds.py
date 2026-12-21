@@ -1,4 +1,3 @@
-"""제작용 도구. 표준 라이브러리로 짧은 효과음을 만들어 저장한다."""
 import math
 import random
 import struct
